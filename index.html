@@ -872,6 +872,11 @@
             void effect.offsetWidth; // Force reflow
             effect.classList.add(`star${rarity}`);
             effect.style.opacity = '1';
+
+            if(parseInt(rarity) == 3){
+                snd.play()
+            }
+
             setTimeout(() => {
                 effect.style.opacity = '0';
             }, 500);
@@ -910,11 +915,10 @@
                 newResult.classList.add('slide-center');
             }, 50);
             
-            if(result.rarity == 3){
+            if(parseInt(result.rarity) == 3){
                 //PLay sound
-                snd.play()
+                //snd.play()
             }
-
             playRarityEffect(result.rarity);
         }
 
