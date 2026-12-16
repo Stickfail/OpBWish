@@ -862,6 +862,8 @@
             }, 500);
         }
 
+        var snd = new Audio("snd.mp3")
+
         function displaySingleResult(index) {
             const resultsDiv = document.getElementById('wishResults');
             const result = currentResults[index];
@@ -892,6 +894,11 @@
                 newResult.classList.remove('slide-in');
                 newResult.classList.add('slide-center');
             }, 50);
+            
+            if(result.rarity == 3){
+                //PLay sound
+                snd.play()
+            }
 
             playRarityEffect(result.rarity);
         }
